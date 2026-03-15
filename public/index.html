@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syun001 - プロフィール</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: url(/syun001/background.jpg) center/cover;
+            padding: 40px 20px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .profile-image {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 5px solid white;
+            margin: 0 auto -70px;
+            background: url(/syun001/profile-image.jpg) center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 10;
+            animation: popIn 0.6s ease-out;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .content {
+            padding: 80px 25px 30px;
+            text-align: center;
+        }
+
+        .name {
+            font-size: 28px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .title {
+            font-size: 14px;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .bio {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            padding: 0 5px;
+            text-align: left;
+        }
+
+        .section {
+            margin-bottom: 35px;
+            text-align: left;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #667eea;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            background: #667eea;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .timeline {
+            border-left: 2px solid #e0e0e0;
+            padding-left: 20px;
+            margin-left: 10px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid #667eea;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .year {
+            font-size: 12px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 4px;
+        }
+
+        .event {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        .role {
+            font-size: 12px;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .detail {
+            font-size: 12px;
+            color: #999;
+            margin-top: 4px;
+        }
+
+        .project-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .project-item {
+            background: #f8f9ff;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .project-item a {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .project-item a:hover {
+            transform: translateX(4px);
+        }
+
+        .project-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .project-desc {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .role-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .role-item {
+            background: #f8f9ff;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .role-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .role-title {
+            font-size: 12px;
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        .experience-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .experience-item {
+            background: #f8f9ff;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .experience-period {
+            font-size: 11px;
+            color: #999;
+            margin-bottom: 4px;
+        }
+
+        .experience-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .experience-company {
+            font-size: 12px;
+            color: #667eea;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .experience-desc {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.5;
+            margin: 4px 0;
+        }
+
+        .skill-item {
+            background: #f8f9ff;
+            padding: 10px 12px;
+            border-radius: 6px;
+            border-left: 3px solid #667eea;
+            display: inline-block;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            min-height: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .skill-item-title {
+            font-size: 12px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .skill-item-content {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .sns-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 0;
+        }
+
+        .sns-btn {
+            width: 60px;
+            height: 60px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            overflow: hidden;
+        }
+
+        .sns-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .sns-btn:hover {
+            transform: translateY(-5px);
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #e0e0e0, transparent);
+            margin: 30px 0;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                background: white;
+                padding: 0;
+                display: block;
+            }
+
+            .container {
+                width: 100%;
+                max-width: none;
+                border-radius: 0;
+                box-shadow: none;
+            }
+
+            .name {
+                font-size: 24px;
+            }
+
+            .bio {
+                font-size: 13px;
+            }
+
+            .timeline {
+                margin-left: 5px;
+                padding-left: 15px;
+            }
+
+            .timeline-item::before {
+                left: -22px;
+                width: 10px;
+                height: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="profile-image"></div>
+        </div>
+
+        <div class="content">
+            <h1 class="name">池田駿</h1>
+            <p class="title">Computer Science</p>
+
+            <p class="bio">
+                情報工学専攻。サイバーセキュリティとクラウド技術に強い関心を持っています。塾講師、セキュリティ研究、省庁案件でのOSINT調査の経験を通じて、複雑な技術概念を非専門家にわかりやすく説明し、実践的な洞察を提供する能力を磨きました。実世界のビジネス課題をテクノロジーで解決し、デジタル変革を推進することに情熱を持っています。
+            </p>
+
+            <div class="section">
+                <div class="section-title">学歴</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="year">2026年</div>
+                        <div class="event">横浜国立大学環境情報学府入学</div>
+                        <div class="detail">セキュリティ研究</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="year">2022年</div>
+                        <div class="event">横浜国立大学入学</div>
+                        <div class="detail">情報工学を専攻</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="year">2018年</div>
+                        <div class="event">明和高校入学</div>
+                        <div class="detail">日常の様々な現象に興味を持ち勉強する。特にスマートフォンに興味を持った。</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="section">
+                <div class="section-title">職務経歴</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="year">2025-2026</div>
+                        <div class="event">NTT DATA Institute of Management Consulting</div>
+                        <div class="role">インターン</div>
+                        <div class="detail">省庁案件においてOSINT調査、資料作成を担当</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="year">2024-2025</div>
+                        <div class="event">Yoshioka Lab</div>
+                        <div class="role">研究員</div>
+                        <div class="detail">IoTマルウェアの動的解析と感染機器のリモート無効化手法の提案</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="year">2022-2024</div>
+                        <div class="event">EIKOH.INC</div>
+                        <div class="role">集団講師</div>
+                        <div class="detail">40名以上の中学生向け理科授業を複数拠点で担当</div>
+                        <div class="detail">少人数クラスでは担当した3人全員が第一志望に合格</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="section">
+                <div class="section-title">剣道実績</div>
+                <div class="experience-list">
+                    <div class="experience-item">
+                        <div class="experience-period">2025年</div>
+                        <div class="experience-title">日中交流関東学生親善使節団選手選出</div>
+                    </div>
+                    <div class="experience-item">
+                        <div class="experience-period">2025年</div>
+                        <div class="experience-title">神奈川県四者対抗剣道大会学生代表選出</div>
+                    </div>
+                    <div class="experience-item">
+                        <div class="experience-period">2024年</div>
+                        <div class="experience-title">全国学生剣道優勝大会出場</div>
+                    </div>
+                    <div class="experience-item">
+                        <div class="experience-period">2020年</div>
+                        <div class="experience-title">全国高校生想代敢闘賞（ベスト8）</div>
+                    </div>
+                    <div class="experience-item">
+                        <div class="experience-period">2019年</div>
+                        <div class="experience-title">名古屋市剣道選手権個人準優勝</div>
+                    </div>
+                </div>
+                </div>
+                <div class="divider"></div>
+
+            <div class="section">
+                <div class="section-title">役職</div>
+                <div class="role-list">
+                    <div class="role-item">
+                        <div class="role-name">プログラミングサークルLumos</div>
+                        <div class="role-title">会長</div>
+                    </div>
+                    <div class="role-item">
+                        <div class="role-name">横浜国立大学体育会剣道部</div>
+                        <div class="role-title">副主将</div>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <div class="divider"></div>
+
+            <div class="section">
+                <div class="section-title">事業</div>
+                <div class="project-list">
+                    <div class="project-item">
+                        <a href="https://www.meetup.com/ja-jp/tokyo_too_much/" target="_blank" rel="noopener noreferrer">
+                            <div class="project-name">TOKYO TOO MUCH</div>
+                            <div class="project-desc">英会話×ウェルネスコミュニティ</div>
+                        </a>
+                    </div>
+                    <div class="project-item">
+                        <a href="https://www.pechakuchat.com/" target="_blank" rel="noopener noreferrer">
+                            <div class="project-name">Pechakuchat</div>
+                            <div class="project-desc">言語交換マッチング事業</div>
+                        </a>
+                    </div>
+                    <div class="project-item">
+                        <div class="project-name">スキーSaaS事業（仮）</div>
+                        <div class="project-desc">NFCを活用したスキーレンタルDX</div>
+                    </div>
+                    <div class="project-item">
+                        <div class="project-name">ウェアラブルAI事業（仮）</div>
+                        <div class="project-desc">AI技術を搭載した感情推定スマートグラス開発</div>
+                    </div>
+                    <div class="project-item">
+                        <div class="project-name">YNU MONSTERS</div>
+                        <div class="project-desc">大学生活のハブ創作プロジェクト</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="section">
+                <div class="section-title">スキル・資格</div>
+                <div style="margin-bottom: 15px;">
+                    <div style="font-size: 12px; font-weight: 600; color: #333; margin-bottom: 8px;">技術スキル</div>
+                    <div>
+                        <span class="skill-item">
+                            <div class="skill-item-title">セキュリティ</div>
+                            <div class="skill-item-content">マルウェア解析</div>
+                        </span>
+                        <span class="skill-item">
+                            <div class="skill-item-title">プログラミング</div>
+                            <div class="skill-item-content">Python / C / Linux</div>
+                        </span>
+                    </div>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <div style="font-size: 12px; font-weight: 600; color: #333; margin-bottom: 8px;">言語スキル</div>
+                    <div>
+                        <span class="skill-item">
+                            <div class="skill-item-title">日本語</div>
+                            <div class="skill-item-content">ネイティブ</div>
+                        </span>
+                        <span class="skill-item">
+                            <div class="skill-item-title">英語</div>
+                            <div class="skill-item-content">ビジネスレベル</div>
+                        </span>
+                        <span class="skill-item">
+                            <div class="skill-item-title">中国語</div>
+                            <div class="skill-item-content">日常会話レベル</div>
+                        </span>
+                    </div>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <div style="font-size: 12px; font-weight: 600; color: #333; margin-bottom: 8px;">資格</div>
+                    <div>
+                        <span class="skill-item">
+                            <div class="skill-item-title">応用情報技術者</div>
+                        </span>
+                        <span class="skill-item">
+                            <div class="skill-item-title">情報処理安全確保支援士試験</div>
+                            <div class="skill-item-content">合格</div>
+                        </span>
+                        <span class="skill-item">
+                            <div class="skill-item-title">TOEIC</div>
+                            <div class="skill-item-content">740点</div>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="section">
+                <div class="section-title">連絡先</div>
+                <div class="sns-links">
+                    <a href="https://www.linkedin.com/in/%E9%A7%BF-%E6%B1%A0%E7%94%B0-005221365/" class="sns-btn" title="LinkedIn">
+                        <img src="/common/Linkedin.png" alt="LinkedIn">
+                    </a>
+                    <a href="https://github.com/Tivo0921" class="sns-btn" title="GitHub">
+                        <img src="/common/Github.png" alt="GitHub">
+                    </a>
+                    <a href="https://line.me/ti/p/JKA993-LV6" class="sns-btn" title="LINE">
+                        <img src="/common/line.png" alt="LINE">
+                    </a>
+                    <a href="https://www.instagram.com/shun__0921" class="sns-btn" title="Instagram">
+                        <img src="/common/instagram.png" alt="Instagram">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</body>
+</html>
